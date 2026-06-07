@@ -1,0 +1,95 @@
+{
+  "states": [
+    {
+      "name": "IDLE",
+      "req1": false,
+      "req2": false,
+      "busy1": false,
+      "busy2": false
+    },
+    {
+      "name": "REQ1",
+      "req1": true,
+      "req2": false,
+      "busy1": false,
+      "busy2": false
+    },
+    {
+      "name": "REQ2",
+      "req1": false,
+      "req2": true,
+      "busy1": false,
+      "busy2": false
+    },
+    {
+      "name": "REQ_BOTH",
+      "req1": true,
+      "req2": true,
+      "busy1": false,
+      "busy2": false
+    },
+    {
+      "name": "BUSY1",
+      "req1": false,
+      "req2": false,
+      "busy1": true,
+      "busy2": false
+    },
+    {
+      "name": "BUSY2",
+      "req1": false,
+      "req2": false,
+      "busy1": false,
+      "busy2": true
+    },
+    {
+      "name": "BUSY2_REQ1",
+      "req1": true,
+      "req2": false,
+      "busy1": false,
+      "busy2": true
+    }
+  ],
+  "transitions": [
+    {
+      "src": "IDLE",
+      "dst": "REQ1"
+    },
+    {
+      "src": "IDLE",
+      "dst": "REQ2"
+    },
+    {
+      "src": "IDLE",
+      "dst": "REQ_BOTH"
+    },
+    {
+      "src": "IDLE",
+      "dst": "IDLE"
+    },
+    {
+      "src": "REQ1",
+      "dst": "BUSY1"
+    },
+    {
+      "src": "REQ2",
+      "dst": "BUSY2"
+    },
+    {
+      "src": "REQ_BOTH",
+      "dst": "BUSY1"
+    },
+    {
+      "src": "BUSY1",
+      "dst": "IDLE"
+    },
+    {
+      "src": "BUSY2",
+      "dst": "IDLE"
+    },
+    {
+      "src": "BUSY2_REQ1",
+      "dst": "REQ1"
+    }
+  ]
+}
